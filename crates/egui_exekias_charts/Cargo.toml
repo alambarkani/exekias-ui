@@ -1,0 +1,22 @@
+[package]
+name = "egui_exekias_charts"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Interactive charts for egui and Exekias UI"
+
+readme = "README.md"
+documentation = "https://docs.rs/egui_exekias_charts"
+keywords = ["egui", "gui", "exekias"]
+categories = ["gui"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints]
+workspace = true
+
+[dependencies]
+egui.workspace = true
+egui_exekias_core = { path = "../egui_exekias_core", version = "0.1", default-features = false }

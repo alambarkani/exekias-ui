@@ -1,0 +1,25 @@
+name: Exekias UI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
+      - run: cargo +stable fmt --all --check
+      - run: cargo +stable clippy --workspace --locked --all-targets --all-features -- -D warnings
+      - run: cargo +stable test --workspace --locked --all-features
+      - run: cargo +stable test -p exekias-gallery --examples --locked
+      - run: cargo +stable check --locked -p egui_exekias --no-default-features
+      - run: cargo +stable build --workspace --locked --target wasm32-unknown-unknown
+      - run: cargo +stable doc --workspace --no-deps --all-features --locked
+      - run: cargo +stable check --workspace --locked --all-targets --all-features --target wasm32-unknown-unknown
+      - run: ./scripts/check-packages.ps1
+  minimum-rust:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.95.0 --profile minimal
+      - run: cargo +1.95.0 check --workspace --locked --all-targets --all-features

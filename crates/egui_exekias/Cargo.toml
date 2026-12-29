@@ -1,0 +1,55 @@
+[package]
+name = "egui_exekias"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Exekias UI components for egui"
+
+readme = "README.md"
+documentation = "https://docs.rs/egui_exekias"
+keywords = ["egui", "gui", "exekias"]
+categories = ["gui"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints]
+workspace = true
+
+[dependencies]
+egui_dock = { version = "0.23", optional = true }
+egui_exekias_charts = { path = "../egui_exekias_charts", version = "0.1", optional = true }
+egui_commonmark = { version = "0.27", default-features = false, features = ["pulldown_cmark"], optional = true }
+serde = { workspace = true, optional = true }
+egui.workspace = true
+egui_exekias_core = { path = "../egui_exekias_core", version = "0.1", default-features = false }
+egui_exekias_icons = { path = "../egui_exekias_icons", version = "0.1" }
+egui_extras = { version = "0.38.1", default-features = false, optional = true }
+jiff = { version = "1", default-features = false, features = ["std"], optional = true }
+rfd = { version = "0.17", optional = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen-futures = { version = "0.4", optional = true }
+
+[features]
+docking = ["dep:egui_dock"]
+charts = ["dep:egui_exekias_charts"]
+tables = ["dep:egui_extras"]
+markdown = ["dep:egui_commonmark"]
+calendar = ["dep:egui_extras", "egui_extras/datepicker", "egui_extras/serde", "dep:jiff"]
+file-dialog = ["dep:rfd", "dep:wasm-bindgen-futures"]
+default = ["fonts"]
+fonts = ["egui_exekias_core/fonts"]
+serde = ["egui_dock?/serde","dep:serde","egui_exekias_core/serde"]
+
+
+
+[[bench]]
+name = "data_grid"
+harness = false
+required-features = ["tables"]
+
+[[bench]]
+name = "utilities"
+harness = false

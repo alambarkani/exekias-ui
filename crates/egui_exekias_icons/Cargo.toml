@@ -1,0 +1,23 @@
+[package]
+name = "egui_exekias_icons"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Lucide integration for Exekias UI"
+
+readme = "README.md"
+documentation = "https://docs.rs/egui_exekias_icons"
+keywords = ["egui", "gui", "exekias"]
+categories = ["gui"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints]
+workspace = true
+
+[dependencies]
+egui.workspace = true
+egui-lucide = "0.2.10"
+egui_extras = { version = "0.38.1", default-features = false, features = ["svg"] }

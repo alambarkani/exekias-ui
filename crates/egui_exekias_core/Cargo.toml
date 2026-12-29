@@ -1,0 +1,26 @@
+[package]
+name = "egui_exekias_core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Exekias UI themes, fonts and motion"
+
+readme = "README.md"
+documentation = "https://docs.rs/egui_exekias_core"
+keywords = ["egui", "gui", "exekias"]
+categories = ["gui"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints]
+workspace = true
+
+[dependencies]
+egui.workspace = true
+serde = { workspace = true, optional = true }
+[features]
+default = ["fonts"]
+fonts = []
+serde = ["dep:serde", "egui/serde"]
